@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TratorTech — Portal de Manutenção de Tratores</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="hero">
+            <div class="hero-content">
+                <h1 class="hero-logo">Trator<span>Tech</span></h1>
+                <p>O portal completo de manutenção, concerto e tutoriais para as principais marcas de tratores agrícolas do Brasil e do mundo.</p>
+                <div class="hero-btns">
+                    <a href="#tab-videos" class="hero-btn hero-btn-primary" onclick="switchTab('videos')">Ver Vídeos</a>
+                    <a href="#tab-diagnostico" class="hero-btn hero-btn-secondary" onclick="switchTab('diagnostico')">Diagnóstico Interativo</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-inner">
+            <span class="nav-label">Filtrar por marca:</span>
+            <div class="brand-filters">
+                <button class="filter-btn active" data-brand="all">Todas</button>
+                <button class="filter-btn" data-brand="new-holland">New Holland</button>
+                <button class="filter-btn" data-brand="massey-ferguson">Massey Ferguson</button>
+                <button class="filter-btn" data-brand="john-deere">John Deere</button>
+                <button class="filter-btn" data-brand="fendt">Fendt</button>
+                <button class="filter-btn" data-brand="valtra">Valtra</button>
+                <button class="filter-btn" data-brand="ford">Ford</button>
+                <button class="filter-btn" data-brand="valmet">Valmet</button>
+                <button class="filter-btn" data-brand="solis">Solis</button>
+                <button class="filter-btn" data-brand="mahindra">Mahindra</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="tabs-bar">
+        <div class="tabs-inner">
+            <button class="tab-btn active" data-tab="marcas">🚜 Marcas</button>
+            <button class="tab-btn" data-tab="videos">▶ Vídeos</button>
+            <button class="tab-btn" data-tab="galeria">🖼 Galeria</button>
+            <button class="tab-btn" data-tab="manuais">📄 Manuais</button>
+            <button class="tab-btn" data-tab="diagnostico">🔧 Diagnóstico</button>
+            <button class="tab-btn" data-tab="checklist">✅ Checklist</button>
+            <button class="tab-btn" data-tab="manutencao">📅 Manutenção</button>
+        </div>
+    </div>
+
+    <main>
+        <!-- TAB: MARCAS -->
+        <div class="tab-content active" id="tab-marcas">
+            <div class="section-header">
+                <h2 class="section-title">Marcas de Tratores</h2>
+            </div>
+            <p style="margin-bottom: 1.5rem; color: var(--muted);">Clique em uma marca para filtrar todo o conteúdo do portal.</p>
+            <div class="brands-grid" id="brands-grid"></div>
+        </div>
+
+        <!-- TAB: VIDEOS -->
+        <div class="tab-content" id="tab-videos">
+            <div class="section-header">
+                <h2 class="section-title">Vídeos Tutoriais</h2>
+                <span class="section-count" id="video-count">0</span>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="video-search" placeholder="Buscar vídeos...">
+                <button onclick="searchVideos()">Buscar</button>
+            </div>
+            <div class="grid-container" id="video-grid"></div>
+        </div>
+
+        <!-- TAB: GALERIA -->
+        <div class="tab-content" id="tab-galeria">
+            <div class="section-header">
+                <h2 class="section-title">Galeria de Imagens Técnicas</h2>
+                <span class="section-count" id="gallery-count">0</span>
+            </div>
+            <div class="gallery-grid" id="gallery-grid"></div>
+        </div>
+
+        <!-- TAB: MANUAIS -->
+        <div class="tab-content" id="tab-manuais">
+            <div class="section-header">
+                <h2 class="section-title">Manuais e Documentação Técnica</h2>
+            </div>
+            <div class="grid-container" id="manual-grid"></div>
+        </div>
+
+        <!-- TAB: DIAGNOSTICO -->
+        <div class="tab-content" id="tab-diagnostico">
+            <div class="section-header">
+                <h2 class="section-title">Diagnóstico Interativo de Falhas</h2>
+            </div>
+
+            <div class="tool-box">
+                <div class="tool-title">🔍 Identificar Problema</div>
+                <div class="tool-subtitle">Selecione a marca, o sistema e o sintoma para receber um diagnóstico com possíveis causas e soluções.</div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="diag-brand">Marca do Trator</label>
+                        <select id="diag-brand">
+                            <option value="">Selecione a marca...</option>
+                            <option value="new-holland">New Holland</option>
+                            <option value="massey-ferguson">Massey Ferguson</option>
+                            <option value="john-deere">John Deere</option>
+                            <option value="fendt">Fendt</option>
+                            <option value="valtra">Valtra</option>
+                            <option value="ford">Ford</option>
+                            <option value="valmet">Valmet</option>
+                            <option value="solis">Solis</option>
+                            <option value="mahindra">Mahindra</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="diag-system">Sistema com Problema</label>
+                        <select id="diag-system">
+                            <option value="">Selecione o sistema...</option>
+                            <option value="motor">Motor / Combustível</option>
+                            <option value="transmissao">Transmissão / Câmbio</option>
+                            <option value="hidraulico">Sistema Hidráulico</option>
+                            <option value="eletrico">Sistema Elétrico</option>
+                            <option value="freios">Freios</option>
+                            <option value="direcao">Direção</option>
+                            <option value="arrefecimento">Arrefecimento</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="diag-symptom">Sintoma Principal</label>
+                        <select id="diag-symptom">
+                            <option value="">Selecione primeiro o sistema...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn" id="btn-diagnose" onclick="runDiagnosis()">Analisar Problema</button>
+
+                <div class="result-box" id="diagnostic-result">
+                    <div class="result-title" id="res-title"></div>
+                    <div id="res-content"></div>
+                    <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #eee;">
+                        <strong>Recomendação:</strong> <span id="res-recommendation"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-box">
+                <div class="tool-title">⏱ Calculadora de Intervalo de Manutenção</div>
+                <div class="tool-subtitle">Calcule quando realizar a próxima manutenção com base nas horas trabalhadas.</div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="calc-brand">Marca</label>
+                        <select id="calc-brand">
+                            <option value="">Selecione...</option>
+                            <option value="new-holland">New Holland</option>
+                            <option value="massey-ferguson">Massey Ferguson</option>
+                            <option value="john-deere">John Deere</option>
+                            <option value="fendt">Fendt</option>
+                            <option value="valtra">Valtra</option>
+                            <option value="ford">Ford</option>
+                            <option value="valmet">Valmet</option>
+                            <option value="solis">Solis</option>
+                            <option value="mahindra">Mahindra</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="calc-hours">Horas Atuais no Horímetro</label>
+                        <input type="number" id="calc-hours" placeholder="Ex: 1250" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="calc-last">Última Troca de Óleo (horas)</label>
+                        <input type="number" id="calc-last" placeholder="Ex: 1000" min="0">
+                    </div>
+                </div>
+
+                <button class="btn btn-green" onclick="calcMaintenance()">Calcular</button>
+
+                <div class="result-box" id="calc-result">
+                    <div id="calc-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: CHECKLIST -->
+        <div class="tab-content" id="tab-checklist">
+            <div class="section-header">
+                <h2 class="section-title">Checklist de Manutenção Preventiva</h2>
+            </div>
+
+            <div class="tool-box">
+                <div class="tool-title">📋 Selecione o Tipo de Revisão</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="check-type">Tipo de Revisão</label>
+                        <select id="check-type" onchange="loadChecklist()">
+                            <option value="diaria">Verificação Diária (Pré-Operação)</option>
+                            <option value="50h">Revisão a cada 50 horas</option>
+                            <option value="250h">Revisão a cada 250 horas</option>
+                            <option value="500h">Revisão a cada 500 horas</option>
+                            <option value="1000h">Revisão a cada 1000 horas</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-box">
+                <div class="tool-title" id="checklist-title">Verificação Diária</div>
+                <div class="checklist-progress">
+                    <div class="checklist-bar" id="checklist-bar" style="width: 0%"></div>
+                </div>
+                <div class="checklist-status" id="checklist-status">0 de 0 itens concluídos</div>
+                <br>
+                <ul class="checklist" id="checklist-items"></ul>
+                <br>
+                <button class="btn btn-green" onclick="resetChecklist()">Reiniciar Checklist</button>
+            </div>
+        </div>
+
+        <!-- TAB: MANUTENÇÃO PROGRAMADA -->
+        <div class="tab-content" id="tab-manutencao">
+            <div class="section-header">
+                <h2 class="section-title">Tabela de Manutenção Programada</h2>
+            </div>
+
+            <div class="tool-box">
+                <div class="tool-title">📅 Intervalos de Manutenção por Sistema</div>
+                <div class="tool-subtitle">Tabela geral de referência para tratores modernos. Consulte sempre o manual específico da sua máquina.</div>
+                <div style="overflow-x: auto;">
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Serviço / Componente</th>
+                                <th>Intervalo</th>
+                                <th>Tipo</th>
+                                <th>Prioridade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Verificação do nível de óleo do motor</td><td>Diário</td><td>Inspeção</td><td><span class="badge badge-red">Alta</span></td></tr>
+                            <tr><td>Verificação do nível de água do radiador</td><td>Diário</td><td>Inspeção</td><td><span class="badge badge-red">Alta</span></td></tr>
+                            <tr><td>Verificação da pressão dos pneus</td><td>Diário</td><td>Inspeção</td><td><span class="badge badge-yellow">Média</span></td></tr>
+                            <tr><td>Verificação do nível de óleo hidráulico</td><td>Diário</td><td>Inspeção</td><td><span class="badge badge-red">Alta</span></td></tr>
+                            <tr><td>Limpeza do pré-filtro de ar</td><td>50 horas</td><td>Limpeza</td><td><span class="badge badge-yellow">Média</span></td></tr>
+                            <tr><td>Verificação das correias</td><td>50 horas</td><td>Inspeção</td><td><span class="badge badge-yellow">Média</span></td></tr>
+                            <tr><td>Troca do óleo do motor</td><td>250 horas</td><td>Substituição</td><td><span class="badge badge-red">Alta</span></td></tr>
+                            <tr><td>Troca do filtro de óleo do motor</td><td>250 horas</td><td>Substituição</td><td><span class="badge badge-red">Alta</span></td></tr>
+                            <tr><td>Troca do filtro de combustível</td><td>250 horas</td><td>Substituição</td><td><span class="badge badge-red">Alta</span></td></tr>
+                            <tr><td>Troca do filtro de ar (elemento principal)</td><td>500 horas</td><td>Substituição</td><td><span class="badge badge-yellow">Média</span></td></tr>
+                            <tr><td>Troca do óleo da transmissão</td><td>500 horas</td><td>Substituição</td><td><span class="badge badge-red">Alta</span></td></tr>
+                            <tr><td>Troca do filtro hidráulico</td><td>500 horas</td><td>Substituição</td><td><span class="badge badge-yellow">Média</span></td></tr>
+                            <tr><td>Regulagem das válvulas do motor</td><td>500 horas</td><td>Regulagem</td><td><span class="badge badge-yellow">Média</span></td></tr>
+                            <tr><td>Troca do líquido de arrefecimento</td><td>1000 horas</td><td>Substituição</td><td><span class="badge badge-yellow">Média</span></td></tr>
+                            <tr><td>Troca do óleo do eixo dianteiro</td><td>1000 horas</td><td>Substituição</td><td><span class="badge badge-yellow">Média</span></td></tr>
+                            <tr><td>Calibração dos bicos injetores</td><td>1000 horas</td><td>Regulagem</td><td><span class="badge badge-red">Alta</span></td></tr>
+                            <tr><td>Inspeção da bomba hidráulica</td><td>2000 horas</td><td>Inspeção</td><td><span class="badge badge-green">Baixa</span></td></tr>
+                            <tr><td>Revisão geral do motor</td><td>5000 horas</td><td>Revisão</td><td><span class="badge badge-red">Alta</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>TratorTech</h4>
+                <p>Portal completo de manutenção e concerto de tratores agrícolas. Informação técnica de qualidade para agricultores e mecânicos.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Marcas</h4>
+                <a href="#" onclick="filterBrand('new-holland')">New Holland</a>
+                <a href="#" onclick="filterBrand('massey-ferguson')">Massey Ferguson</a>
+                <a href="#" onclick="filterBrand('john-deere')">John Deere</a>
+                <a href="#" onclick="filterBrand('fendt')">Fendt</a>
+                <a href="#" onclick="filterBrand('valtra')">Valtra</a>
+            </div>
+            <div class="footer-col">
+                <h4>Mais Marcas</h4>
+                <a href="#" onclick="filterBrand('ford')">Ford</a>
+                <a href="#" onclick="filterBrand('valmet')">Valmet</a>
+                <a href="#" onclick="filterBrand('solis')">Solis</a>
+                <a href="#" onclick="filterBrand('mahindra')">Mahindra</a>
+            </div>
+            <div class="footer-col">
+                <h4>Recursos</h4>
+                <a href="#" onclick="switchTab('videos')">Vídeos Tutoriais</a>
+                <a href="#" onclick="switchTab('manuais')">Manuais PDF</a>
+                <a href="#" onclick="switchTab('diagnostico')">Diagnóstico</a>
+                <a href="#" onclick="switchTab('checklist')">Checklist</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 TratorTech — Portal de Manutenção de Tratores. Todos os direitos reservados.</p>
+            <p style="margin-top: 0.5rem;">⚠️ Aviso: Sempre consulte um mecânico especializado para manutenções complexas. Este portal é apenas informativo.</p>
+        </div>
+    </footer>
+
+    <button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+    <div class="toast" id="toast"></div>
+
+    <!-- ===== MODAL ===== -->
+    <div class="modal" id="manualModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-title" id="modal-title">Manuais</div>
+            <ul class="manual-list" id="modal-list"></ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
